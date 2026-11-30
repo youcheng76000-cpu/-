@@ -458,10 +458,10 @@
     <section class="video-section" aria-labelledby="video-title">
       <h2 id="video-title">美好的高中生活～</h2>
       <video class="video-player" controls playsinline preload="metadata">
-        <source src="assets/IMG_0118.MOV">
-        您的瀏覽器目前無法直接播放此影片。<a href="assets/IMG_0118.MOV" download>下載影片</a>
+        <source src="assets/IMG_0118.mp4" type="video/mp4">
+        您的瀏覽器目前無法直接播放此影片。<a href="assets/IMG_0118.mp4" download>下載 MP4 影片</a>
       </video>
-      <p class="video-help">若瀏覽器不支援 MOV 格式，可<a href="assets/IMG_0118.MOV" download>下載影片</a>後播放。</p>
+      <p class="video-help">若影片無法直接播放，可<a href="assets/IMG_0118.mp4" download>下載 MP4 影片</a>。</p>
     </section>
     <section class="mood-section" aria-labelledby="mood-title">
       <h2 id="mood-title">心情留言板</h2>
@@ -487,26 +487,6 @@
     </section>
   </main>
   <script>
-    (() => {
-      const video = document.querySelector(".video-player");
-      if (!video || !location.hostname.endsWith(".github.io")) return;
-
-      const assetBase = new URL("assets/", document.baseURI);
-      const parts = ["IMG_0118.part1", "IMG_0118.part2"];
-      Promise.all(parts.map((part) =>
-        fetch(new URL(part, assetBase)).then((response) => {
-          if (!response.ok) throw new Error("Video part unavailable");
-          return response.arrayBuffer();
-        })
-      )).then((chunks) => {
-        const videoUrl = URL.createObjectURL(new Blob(chunks, { type: "video/quicktime" }));
-        video.src = videoUrl;
-        document.querySelectorAll(".video-section a").forEach((link) => {
-          link.href = videoUrl;
-        });
-      }).catch(() => {});
-    })();
-
     (() => {
       // Add the Supabase project URL and publishable key after creating the database.
       // Never place a Supabase service_role or secret key in this page.
