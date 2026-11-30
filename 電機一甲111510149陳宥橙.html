@@ -488,6 +488,26 @@
   </main>
   <script>
     (() => {
+      const video = document.querySelector(".video-player");
+      if (!video || !location.hostname.endsWith(".github.io")) return;
+
+      const assetBase = new URL("assets/", document.baseURI);
+      const parts = ["IMG_0118.part1", "IMG_0118.part2"];
+      Promise.all(parts.map((part) =>
+        fetch(new URL(part, assetBase)).then((response) => {
+          if (!response.ok) throw new Error("Video part unavailable");
+          return response.arrayBuffer();
+        })
+      )).then((chunks) => {
+        const videoUrl = URL.createObjectURL(new Blob(chunks, { type: "video/quicktime" }));
+        video.src = videoUrl;
+        document.querySelectorAll(".video-section a").forEach((link) => {
+          link.href = videoUrl;
+        });
+      }).catch(() => {});
+    })();
+
+    (() => {
       // Add the Supabase project URL and publishable key after creating the database.
       // Never place a Supabase service_role or secret key in this page.
       const SUPABASE_URL = "https://dksvoojdxbgswqbunobi.supabase.co";
