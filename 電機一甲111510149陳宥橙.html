@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181029">
+  <title>電機一甲 111510149 陳宥橙</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: #101b36;
+      color: #f7f8fc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 72px 18px 28px;
+      overflow-x: hidden;
+      background-color: #181029;
+      background-image:
+        linear-gradient(145deg, rgba(18, 13, 36, .32), rgba(14, 20, 40, .48)),
+        url("assets/LS_Brawl_Vice.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .top-marquee {
+      position: fixed;
+      z-index: 3;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 48px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, .42);
+      color: #ffe063;
+      background: rgba(17, 12, 31, .88);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .28);
+      backdrop-filter: blur(10px);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 30s linear infinite;
+    }
+
+    .marquee-copy { padding-right: 3rem; }
+
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .spray-wall {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spray {
+      position: absolute;
+      width: clamp(110px, 17vw, 215px);
+      height: auto;
+      object-fit: contain;
+      opacity: .3;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .3));
+    }
+
+    .spray-glowy { top: 2%; left: 2%; width: clamp(120px, 16vw, 205px); transform: rotate(-12deg); }
+    .spray-hmb { top: 3%; right: 3%; transform: rotate(10deg); }
+    .spray-zeta { top: 33%; left: -2%; width: clamp(115px, 14vw, 180px); transform: rotate(-9deg); }
+    .spray-loud { top: 37%; right: -2%; width: clamp(115px, 14vw, 180px); transform: rotate(9deg); }
+    .spray-box { bottom: 2%; left: 3%; width: clamp(130px, 17vw, 215px); transform: rotate(8deg); }
+    .spray-nano { bottom: 1%; right: 2%; width: clamp(125px, 17vw, 215px); transform: rotate(-8deg); }
+    .spray-wf-hmb { top: 57%; left: 20%; width: clamp(90px, 11vw, 145px); transform: rotate(-8deg); }
+    .spray-wf-sk { top: 55%; right: 19%; width: clamp(100px, 12vw, 155px); transform: rotate(8deg); }
+    .spray-duo { top: 13%; left: 27%; width: clamp(95px, 12vw, 150px); transform: rotate(8deg); }
+    .spray-smash { top: 11%; right: 27%; width: clamp(95px, 12vw, 150px); transform: rotate(-8deg); }
+    .spray-plan { bottom: 12%; left: 43%; width: clamp(90px, 11vw, 140px); transform: rotate(5deg); }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 720px);
+      padding: clamp(32px, 8vw, 72px) clamp(24px, 7vw, 64px);
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, .48);
+      border-radius: 28px;
+      background: rgba(17, 12, 31, .82);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .48), 0 0 38px rgba(245, 46, 139, .18);
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #65e7e5;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      line-height: 1.3;
+      letter-spacing: .04em;
+    }
+
+    .avatar {
+      display: block;
+      width: clamp(112px, 24vw, 160px);
+      aspect-ratio: 1;
+      margin: 20px auto 22px;
+      object-fit: cover;
+      object-position: center 45%;
+      border: 4px solid rgba(255, 255, 255, .88);
+      border-radius: 50%;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .4), 0 0 24px rgba(255, 66, 159, .3);
+    }
+
+    .welcome {
+      margin: 14px 0 34px;
+      color: #d4deed;
+      font-size: clamp(1.2rem, 4vw, 1.65rem);
+    }
+
+    .department-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 13px 22px;
+      border: 2px solid rgba(255, 255, 255, .75);
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(110deg, #ed2789, #7b39c6 55%, #10aab8);
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .department-link:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(110deg, #ff429f, #9853e2 55%, #24ced4);
+    }
+
+    .department-link:focus-visible {
+      outline: 3px solid #f8d983;
+      outline-offset: 4px;
+    }
+
+    .holiday {
+      margin: 42px 0 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .14);
+      color: #ffe063;
+      font-size: clamp(1.05rem, 4vw, 1.4rem);
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .video-section {
+      margin-top: 32px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, .22);
+      text-align: left;
+    }
+
+    .photo-section {
+      margin-top: 32px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, .22);
+      text-align: left;
+    }
+
+    .photo-section h2 {
+      margin: 0 0 14px;
+      color: #ff79bc;
+      font-size: 1.2rem;
+    }
+
+    .memory-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 68vh;
+      object-fit: contain;
+      border: 2px solid rgba(255, 255, 255, .55);
+      border-radius: 18px;
+      background: #09070d;
+    }
+
+    .video-section h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #65e7e5;
+    }
+
+    .video-player {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      aspect-ratio: 16 / 9;
+      border: 2px solid rgba(255, 255, 255, .55);
+      border-radius: 18px;
+      background: #09070d;
+      object-fit: contain;
+    }
+
+    .video-help {
+      margin: 12px 0 0;
+      color: #d4deed;
+      font-size: .9rem;
+    }
+
+    .video-help a { color: #ffe063; }
+
+    .mood-section {
+      margin-top: 32px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, .22);
+      text-align: left;
+    }
+
+    .mood-section h2 {
+      margin: 0 0 8px;
+      color: #ffe063;
+      font-size: 1.35rem;
+    }
+
+    .mood-intro, .mood-note {
+      color: #d4deed;
+      font-size: .92rem;
+    }
+
+    .mood-form fieldset {
+      margin: 20px 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .mood-form legend, .mood-message-label {
+      margin-bottom: 10px;
+      color: #f7f8fc;
+      font-weight: 700;
+    }
+
+    .mood-choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mood-choice {
+      position: relative;
+      display: flex;
+      min-height: 94px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 3px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .07);
+      cursor: pointer;
+      text-align: center;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .mood-choice:has(input:checked) {
+      border-color: #ffe063;
+      background: rgba(255, 224, 99, .18);
+      box-shadow: 0 0 16px rgba(255, 224, 99, .16);
+    }
+
+    .mood-choice:has(input:focus-visible) {
+      outline: 3px solid #65e7e5;
+      outline-offset: 3px;
+    }
+
+    .mood-choice input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .mood-score { color: #ffe063; font-size: .85rem; font-weight: 800; }
+    .mood-emoji { font-size: 1.4rem; line-height: 1.2; }
+    .mood-label { color: #d4deed; font-size: .72rem; }
+
+    .mood-message-label { display: block; }
+
+    .mood-form textarea {
+      display: block;
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 14px;
+      color: #fff;
+      background: rgba(0, 0, 0, .24);
+      font: inherit;
+    }
+
+    .mood-form textarea:focus-visible {
+      outline: 3px solid #65e7e5;
+      outline-offset: 2px;
+    }
+
+    .mood-submit {
+      margin-top: 14px;
+      padding: 11px 22px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(110deg, #ed2789, #7b39c6 55%, #10aab8);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mood-submit:focus-visible { outline: 3px solid #ffe063; outline-offset: 3px; }
+    .mood-status { min-height: 1.4em; color: #65e7e5; font-size: .9rem; }
+
+    .mood-list {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mood-entry {
+      padding: 15px 17px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .mood-entry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #d4deed;
+      font-size: .82rem;
+    }
+
+    .mood-entry-rating { color: #ffe063; font-weight: 800; }
+    .mood-entry-message { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    @media (max-width: 420px) {
+      .mood-choices { gap: 5px; }
+      .mood-choice { min-height: 86px; }
+      .mood-label { font-size: .65rem; }
+    }
+
+    .snow {
+      display: inline-block;
+      margin: 0 .35em;
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: .55; transform: scale(.9); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .marquee-track {
+        width: 100%;
+        justify-content: center;
+        animation: none !important;
+      }
+
+      .marquee-copy[aria-hidden="true"] { display: none; }
+    }
+
+    @media (max-width: 700px) {
+      .spray { opacity: .18; }
+      .spray-glowy { top: 1%; left: -9%; width: 125px; }
+      .spray-hmb { top: 2%; right: -8%; width: 130px; }
+      .spray-zeta { top: 31%; left: -12%; width: 110px; }
+      .spray-loud { top: 34%; right: -12%; width: 110px; }
+      .spray-box { bottom: 1%; left: -8%; width: 130px; }
+      .spray-nano { bottom: 1%; right: -8%; width: 130px; }
+      .spray-wf-hmb { top: 72%; left: 12%; width: 82px; }
+      .spray-wf-sk { top: 72%; right: 12%; width: 86px; }
+      .spray-duo { top: 16%; left: 19%; width: 78px; }
+      .spray-smash { top: 16%; right: 19%; width: 80px; }
+      .spray-plan { bottom: 13%; left: 43%; width: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-marquee" aria-label="People with very high expectations have very low resilience. And unfortunately, resilience matters in success. I don't know how to teach it to you except for I hope suffering happens to you... Greatness is not intelligence. Greatness comes from character, and character isn't formed out of smart people, it's formed out of people who suffered.">
+    <div class="marquee-track">
+      <span class="marquee-copy">People with very high expectations have very low resilience. And unfortunately, resilience matters in success. I don't know how to teach it to you except for I hope suffering happens to you... Greatness is not intelligence. Greatness comes from character, and character isn't formed out of smart people, it's formed out of people who suffered.</span>
+      <span class="marquee-copy" aria-hidden="true">People with very high expectations have very low resilience. And unfortunately, resilience matters in success. I don't know how to teach it to you except for I hope suffering happens to you... Greatness is not intelligence. Greatness comes from character, and character isn't formed out of smart people, it's formed out of people who suffered.</span>
+    </div>
+  </div>
+  <div class="spray-wall" aria-hidden="true">
+    <img class="spray spray-glowy" src="assets/spray_glowy.png" alt="">
+    <img class="spray spray-hmb" src="assets/spray_team_hmb_26.png" alt="">
+    <img class="spray spray-zeta" src="assets/spray_team_zeta_26.png" alt="">
+    <img class="spray spray-loud" src="assets/spray_team_loud_26.png" alt="">
+    <img class="spray spray-box" src="assets/spray_box_lvl_4.png" alt="">
+    <img class="spray spray-nano" src="assets/spray_bp_nano.png" alt="">
+    <img class="spray spray-wf-hmb" src="assets/spray_26wf_hmb.png" alt="">
+    <img class="spray spray-wf-sk" src="assets/spray_26wf_sk.png" alt="">
+    <img class="spray spray-duo" src="assets/spray_duo.png" alt="">
+    <img class="spray spray-smash" src="assets/spray_smash.png" alt="">
+    <img class="spray spray-plan" src="assets/spray_plan.png" alt="">
+  </div>
+  <main>
+    <p class="eyebrow">國立金門大學・電機工程學系</p>
+    <h1>歡迎光臨</h1>
+    <img class="avatar" src="assets/profile-avatar.jpg" alt="個人頭像">
+    <p class="welcome">電機一甲 111510149 陳宥橙</p>
+    <a class="department-link" href="https://www.nqu.edu.tw/eduee/index.php" target="_blank" rel="noopener noreferrer">
+      金門大學電機工程學系 <span aria-hidden="true">↗</span>
+    </a>
+    <p class="holiday"><span class="snow" aria-hidden="true">✦</span>*** 2026 Merry Christmas~ ***<span class="snow" aria-hidden="true">✦</span></p>
+    <section class="photo-section" aria-labelledby="photo-title">
+      <h2 id="photo-title">English Drama Club Geeks</h2>
+      <img class="memory-photo" src="assets/English-Drama-Club-Geeks.jpg" alt="English Drama Club Geeks 團體合照" loading="lazy">
+    </section>
+    <section class="video-section" aria-labelledby="video-title">
+      <h2 id="video-title">美好的高中生活～</h2>
+      <video class="video-player" controls playsinline preload="metadata">
+        <source src="assets/IMG_0118.MOV">
+        您的瀏覽器目前無法直接播放此影片。<a href="assets/IMG_0118.MOV" download>下載影片</a>
+      </video>
+      <p class="video-help">若瀏覽器不支援 MOV 格式，可<a href="assets/IMG_0118.MOV" download>下載影片</a>後播放。</p>
+    </section>
+    <section class="mood-section" aria-labelledby="mood-title">
+      <h2 id="mood-title">心情留言板</h2>
+      <p class="mood-intro">為今天的心情打個分數，也可以留下一句話。</p>
+      <form class="mood-form" id="mood-form">
+        <fieldset>
+          <legend>今天的心情（1～5 分）</legend>
+          <div class="mood-choices">
+            <label class="mood-choice"><input type="radio" name="rating" value="1" required><span class="mood-score">1 分</span><span class="mood-emoji" aria-hidden="true">😢</span><span class="mood-label">低落</span></label>
+            <label class="mood-choice"><input type="radio" name="rating" value="2"><span class="mood-score">2 分</span><span class="mood-emoji" aria-hidden="true">🙁</span><span class="mood-label">不太好</span></label>
+            <label class="mood-choice"><input type="radio" name="rating" value="3"><span class="mood-score">3 分</span><span class="mood-emoji" aria-hidden="true">😐</span><span class="mood-label">普通</span></label>
+            <label class="mood-choice"><input type="radio" name="rating" value="4"><span class="mood-score">4 分</span><span class="mood-emoji" aria-hidden="true">🙂</span><span class="mood-label">不錯</span></label>
+            <label class="mood-choice"><input type="radio" name="rating" value="5"><span class="mood-score">5 分</span><span class="mood-emoji" aria-hidden="true">😄</span><span class="mood-label">很棒</span></label>
+          </div>
+        </fieldset>
+        <label class="mood-message-label" for="mood-message">留言（選填）</label>
+        <textarea id="mood-message" name="message" maxlength="200" placeholder="寫下今天的心情……"></textarea>
+        <button class="mood-submit" type="submit">送出心情</button>
+        <p class="mood-note">送出的心情會公開顯示給所有訪客，請勿填寫私人資料。</p>
+        <p class="mood-status" id="mood-status" role="status" aria-live="polite"></p>
+      </form>
+      <ul class="mood-list" id="mood-list" aria-label="心情留言"></ul>
+    </section>
+  </main>
+  <script>
+    (() => {
+      // Add the Supabase project URL and publishable key after creating the database.
+      // Never place a Supabase service_role or secret key in this page.
+      const SUPABASE_URL = "https://dksvoojdxbgswqbunobi.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_rTQ89KnmJg6VAFElBTC3mg_VVckuO-A";
+      const projectReady = SUPABASE_URL.startsWith("https://") &&
+        !SUPABASE_URL.includes("PASTE_") &&
+        SUPABASE_PUBLISHABLE_KEY &&
+        !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+      const entriesEndpoint = projectReady
+        ? `${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/mood_entries`
+        : "";
+      const form = document.getElementById("mood-form");
+      const list = document.getElementById("mood-list");
+      const status = document.getElementById("mood-status");
+      const messageField = document.getElementById("mood-message");
+      const submitButton = form.querySelector("button[type=submit]");
+      let entries = [];
+
+      function renderEntries() {
+        list.replaceChildren();
+        if (!entries.length) {
+          const empty = document.createElement("li");
+          empty.className = "mood-note";
+          empty.textContent = "目前還沒有留言，留下今天的第一筆心情吧。";
+          list.append(empty);
+          return;
+        }
+
+        entries.forEach((entry) => {
+          const item = document.createElement("li");
+          item.className = "mood-entry";
+
+          const header = document.createElement("div");
+          header.className = "mood-entry-header";
+          const rating = document.createElement("span");
+          rating.className = "mood-entry-rating";
+          rating.textContent = `${entry.rating} 分心情`;
+          const date = document.createElement("time");
+          const parsedDate = new Date(entry.created_at);
+          date.dateTime = Number.isNaN(parsedDate.getTime()) ? "" : parsedDate.toISOString();
+          date.textContent = Number.isNaN(parsedDate.getTime()) ? "" : parsedDate.toLocaleString("zh-TW");
+          header.append(rating, date);
+
+          const message = document.createElement("p");
+          message.className = "mood-entry-message";
+          message.textContent = entry.message || "今天先記下這個分數。";
+          item.append(header, message);
+          list.append(item);
+        });
+      }
+
+      async function loadEntries() {
+        try {
+          const response = await fetch(`${entriesEndpoint}?select=id,rating,message,created_at&order=created_at.desc&limit=30`, {
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+            }
+          });
+          if (!response.ok) throw new Error("Could not load entries");
+          entries = await response.json();
+          renderEntries();
+        } catch {
+          status.textContent = "目前無法載入共用留言，請稍後再試。";
+        }
+      }
+
+      if (!projectReady) {
+        submitButton.disabled = true;
+        status.textContent = "共用留言板尚未連接資料庫，設定完成後即可使用。";
+        renderEntries();
+        return;
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const rating = Number(formData.get("rating"));
+        if (rating < 1 || rating > 5) return;
+
+        submitButton.disabled = true;
+        status.textContent = "留言送出中……";
+        try {
+          const response = await fetch(entriesEndpoint, {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+              "Content-Type": "application/json",
+              Prefer: "return=minimal"
+            },
+            body: JSON.stringify({ rating, message: messageField.value.trim() })
+          });
+          if (!response.ok) throw new Error("Could not save entry");
+          form.reset();
+          await loadEntries();
+          status.textContent = "心情已送出，所有訪客都能看到。";
+        } catch {
+          status.textContent = "送出失敗，請稍後再試。";
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      loadEntries();
+      window.setInterval(loadEntries, 30000);
+    })();
+  </script>
+</body>
+</html>
+
